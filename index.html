@@ -1,0 +1,537 @@
+```html
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shifo — Ayollar Salomatligi va Davolash Klinikasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        cream: '#fafdfb',
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(5, 150, 105, 0.08)',
+                        'card': '0 10px 30px -5px rgba(6, 78, 59, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fafdfb;
+            color: #1f2937;
+        }
+        .gradient-bg {
+            background: radial-gradient(circle at top right, #d1fae5 0%, #fafdfb 45%, #ecfdf5 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 glass-card border-b border-emerald-100/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shadow-md group-hover:bg-emerald-700 transition-colors">
+                    <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-xl tracking-tight text-emerald-950 block leading-none">SHIFO</span>
+                    <span class="text-xs font-medium text-emerald-600 tracking-wide">Ayollar Klinikasi</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="#xizmatlar" class="hover:text-emerald-600 transition-colors">Davolash yo'nalishlari</a>
+                <a href="#kimlar-uchun" class="hover:text-emerald-600 transition-colors">Kimlar uchun</a>
+                <a href="#fikrlar" class="hover:text-emerald-600 transition-colors">Mijozlar fikri</a>
+                <a href="#narx" class="hover:text-emerald-600 transition-colors">Tarif va narx</a>
+            </nav>
+
+            <!-- Quick CTA Button -->
+            <div class="flex items-center gap-3">
+                <a href="tel:+998901029010" class="hidden sm:flex items-center gap-2 text-sm font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 rounded-full transition-colors">
+                    <i data-lucide="phone" class="w-4 h-4 text-emerald-600"></i>
+                    +998 90 102 90 10
+                </a>
+                <a href="https://t.me/+998901029010" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md shadow-emerald-600/20 transition-all hover:scale-105">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Telegramga yozish</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (olimaonalar.uz uslubida iliq va ishonchli kirish qismi) -->
+    <section class="gradient-bg pt-12 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center">
+            <!-- Top Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-emerald-200 shadow-sm mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-xs sm:text-sm font-semibold text-emerald-800">Ayollar salomatligi uchun maxsus tibbiy markaz</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-emerald-950 tracking-tight leading-tight mb-6">
+                Ayollik salomatligingizni <br class="hidden sm:block">
+                <span class="text-emerald-600">og'riqsiz va ishonchli</span> tiklang
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-gray-600 leading-relaxed mb-10">
+                «Shifo» klinikasida tajribali ayol shifokorlar nazorati ostida aniq tashxis, zamonaviy davolash usullari va har bir bemorga individual g'amxo'rlik ko'rsatiladi.
+            </p>
+
+            <!-- Key Highlights Pills (olimaonalar.uz dagi 3 ta asosiy fakt kabi) -->
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10">
+                <div class="flex items-center gap-2 bg-white px-5 py-3 rounded-2xl shadow-card border border-emerald-100">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i>
+                    <span class="text-sm font-semibold text-gray-800">100% Maxfiylik</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white px-5 py-3 rounded-2xl shadow-card border border-emerald-100">
+                    <i data-lucide="stethoscope" class="w-5 h-5 text-emerald-600"></i>
+                    <span class="text-sm font-semibold text-gray-800">Tajribali ayol shifokorlar</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white px-5 py-3 rounded-2xl shadow-card border border-emerald-100">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-emerald-600"></i>
+                    <span class="text-sm font-semibold text-gray-800">Zamonaviy davolash</span>
+                </div>
+            </div>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://t.me/+998901029010" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    <span>Telegram orqali yozilish</span>
+                </a>
+                <a href="#narx" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emerald-900 font-semibold text-base px-8 py-4 rounded-2xl border border-emerald-200 transition-all">
+                    <span>Davolash narxini ko'rish</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4 text-emerald-600"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Davolash Yo'nalishlari (olimaonalar.uz dagi "Kurs dasturi" blokiga o'xshash grid) -->
+    <section id="xizmatlar" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3.5 py-1.5 rounded-full">Klinika xizmatlari</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-emerald-950 mt-4 mb-4">
+                    Qanday muammolarni davolaymiz?
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base">
+                    Ayollar salomatligini har tomonlama tiklash va kasalliklarning oldini olish uchun barcha zarur muolajalar bir joyda
+                </p>
+            </div>
+
+            <!-- Grid of Services -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emerald-100 hover:border-emerald-300 shadow-card transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-emerald-950 mb-2">To'liq tibbiy diagnostika</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Zamonaviy UTT (UZI) va laboratoriya tahlillari yordamida kasallikning asl sababini aniq va tez aniqlash.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emerald-100 hover:border-emerald-300 shadow-card transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-emerald-950 mb-2">Ginekologik kasalliklarni davolash</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Yallig'lanish jarayonlari, og'riqlar va surunkali ayollar kasalliklarini samarali va xavfsiz davolash kursi.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emerald-100 hover:border-emerald-300 shadow-card transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-emerald-950 mb-2">Gormonal muvozanatni tiklash</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Sikl buzilishi, holsizlik va gormonal o'zgarishlarni organizmga zarar yetkazmasdan tartibga solish.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emerald-100 hover:border-emerald-300 shadow-card transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+                        <i data-lucide="baby" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-emerald-950 mb-2">Homiladorlikka tayyorlash</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Sog'lom farzand ko'rishni rejalashtirayotgan ayollar uchun kompleks tekshiruv va vitaminoterapiya.
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emerald-100 hover:border-emerald-300 shadow-card transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+                        <i data-lucide="shield-plus" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-emerald-950 mb-2">Tug'ruqdan keyingi tiklanish</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Yosh onalarning jismoniy va ichki salomatligini tezda tiklash uchun maxsus muolajalar dasturi.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emerald-100 hover:border-emerald-300 shadow-card transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-emerald-950 mb-2">Profilaktik ko'rik va nazorat</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Har bir ayol uchun yilda kamida 2 marta o'tkaziladigan to'liq salomatlik nazorati va shifokor tavsiyalari.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kimlar uchun & Klinika afzalliklari (olimaonalar.uz dagi "Kurs tafsilotlari" bloki) -->
+    <section id="kimlar-uchun" class="py-16 sm:py-24 px-4 sm:px-6 bg-emerald-50/60 border-y border-emerald-100">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <!-- Left Column -->
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-white px-3.5 py-1.5 rounded-full border border-emerald-200">Nima uchun «Shifo»?</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-emerald-950 mt-4 mb-6">
+                        Sizning qulayligingiz va salomatligingiz — birinchi o'rinda
+                    </h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Biz shifoxonadagi uzun navbatlar va noqulayliklarni bartaraf etdik. Telegram orqali oldindan yozilib, o'zingizga qulay vaqtda shifokor qabuliga kirasiz.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="user-heart" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-950">Faqat ayol mutaxassislar</h4>
+                                <p class="text-sm text-gray-600">O'zingizni erkin va xotirjam his qilishingiz uchun barcha ko'riklar malakali ayol shifokorlar tomonidan o'tkaziladi.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-950">Navbatsiz va aniq vaqtda qabul</h4>
+                                <p class="text-sm text-gray-600">Telegram orqali vaqtni band qilasiz va belgilangan daqiqada to'g'ridan-to'g'ri shifokor qabuliga kirasiz.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="message-circle-heart" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-950">Davolash davomida doimiy aloqa</h4>
+                                <p class="text-sm text-gray-600">Muolaja tugaguniga qadar shifokor sizning holatingizni Telegram orqali nazorat qilib boradi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Visual / Info Card -->
+                <div class="bg-white p-8 sm:p-10 rounded-[2rem] shadow-soft border border-emerald-100 relative">
+                    <div class="inline-flex items-center gap-2 text-emerald-700 font-semibold text-sm bg-emerald-50 px-4 py-2 rounded-full mb-6">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Qabulga yozilish juda oson</span>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-emerald-950 mb-6">
+                        3 ta oddiy qadamda davolashni boshlang:
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0">1</span>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Telegramga yozing</h4>
+                                <p class="text-sm text-gray-600">Saytdagi tugmani bosib, administratorimizga o'zingizga qulay kun va vaqtni yozing.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0">2</span>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Shifokor ko'rigi va tashxis</h4>
+                                <p class="text-sm text-gray-600">Klinikaga kelib, to'liq tekshiruvdan o'tasiz va sizga mos davolash rejasi tuziladi.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0">3</span>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Sog'lom hayotga qaytish</h4>
+                                <p class="text-sm text-gray-600">Belgilangan muolajalar natijasida bezovtaliklardan xalos bo'lib, o'zingizni yengil his qilasiz.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-gray-100">
+                        <a href="https://t.me/+998901029010" target="_blank" class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-2xl transition-colors">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            <span>Hozir Telegramda yozish</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mijozlar Fikrlari (olimaonalar.uz dagi "Onalarning fikrlari" kartochkalari uslubida) -->
+    <section id="fikrlar" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3.5 py-1.5 rounded-full">💚 Bemorlarimiz natijalari</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-emerald-950 mt-4 mb-3">
+                    Shifo topgan ayollarning fikrlari
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base">
+                    Klinikamizda davolanib, sog'lig'ini tiklagan ayollarning samimiy izohlari
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emerald-100 shadow-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <h4 class="font-bold text-emerald-950 mb-2">«Og'riqlardan butunlay qutuldim!»</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                            "Bir necha oydan beri bezovta qilayotgan muammo bilan kelgandim. «Shifo» klinikasidagi shifokor juda muloyim va e'tiborli ekanlar. 1 kurs davolashdan keyin o'zimni juda yaxshi his qilyapman."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-emerald-100/80">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center">M</div>
+                        <div>
+                            <div class="text-sm font-bold text-gray-900">Madina opa</div>
+                            <div class="text-xs text-emerald-600">Standart dastur bemori</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emerald-100 shadow-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <h4 class="font-bold text-emerald-950 mb-2">«Navbatsiz va juda toza klinika»</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                            "Telegramdan yozilib bordim, kutib o'tirmasdan darrov qabulga kirdim. Ortiqcha dorilar yozmasdan, aynan kerakli muolajalarni qilishdi. Narxi ham juda hamyonbop ekan."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-emerald-100/80">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center">D</div>
+                        <div>
+                            <div class="text-sm font-bold text-gray-900">Dilnoza</div>
+                            <div class="text-xs text-emerald-600">28 yosh</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="p-6 sm:p-7 rounded-3xl bg-cream border border-emerald-100 shadow-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-3">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <h4 class="font-bold text-emerald-950 mb-2">«O'zimni uydagidek his qildim»</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                            "Ayol shifokorlar bo'lgani uchun tortinmasdan hamma savollarimni berdim. Har bir tahlilni erinmasdan tushuntirib berishdi. Barcha ayollarga tavsiya qilaman!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-emerald-100/80">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center">N</div>
+                        <div>
+                            <div class="text-sm font-bold text-gray-900">Nilufar</div>
+                            <div class="text-xs text-emerald-600">Yosh ona</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarif va Narx Section (olimaonalar.uz dagi markaziy tarif kartochkasi uslubida — Standart 50$) -->
+    <section id="narx" class="py-16 sm:py-24 px-4 sm:px-6 gradient-bg border-t border-emerald-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-white px-4 py-1.5 rounded-full border border-emerald-200">Qabul va davolash paketi</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-emerald-950 mt-4">
+                    Sog'lig'ingiz uchun eng qulay taklif
+                </h2>
+            </div>
+
+            <!-- Single Highlighted Standard Card -->
+            <div class="max-w-lg mx-auto bg-white rounded-[2.5rem] p-8 sm:p-10 shadow-soft border-2 border-emerald-500 relative overflow-hidden">
+                <!-- Ribbon Badge -->
+                <div class="absolute top-6 right-6 bg-emerald-100 text-emerald-800 text-xs font-bold px-3.5 py-1.5 rounded-full">
+                    Asosiy paket
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="font-display font-extrabold text-2xl text-emerald-950">Standart</h3>
+                    <p class="text-sm text-gray-500 mt-1">To'liq tekshiruv va individual davolash dasturi</p>
+                </div>
+
+                <!-- Price -->
+                <div class="flex items-baseline gap-2 mb-8 pb-8 border-b border-gray-100">
+                    <span class="font-display font-extrabold text-5xl sm:text-6xl text-emerald-600">50$</span>
+                    <span class="text-sm font-medium text-gray-500">/ to'liq paket uchun</span>
+                </div>
+
+                <!-- Included Features -->
+                <ul class="space-y-4 mb-9 text-sm sm:text-base text-gray-700">
+                    <li class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                        </div>
+                        <span>Malakali ayol shifokor konsultatsiyasi</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                        </div>
+                        <span>Birlamchi tibbiy diagnostika va ko'rik</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                        </div>
+                        <span>Individual davolash rejasini tuzish</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                        </div>
+                        <span>Telegram orqali shifokor nazorati</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="check" class="w-4 h-4"></i>
+                        </div>
+                        <span>100% maxfiylik va qulay sharoit</span>
+                    </li>
+                </ul>
+
+                <!-- Direct Telegram & Phone Actions -->
+                <div class="space-y-3">
+                    <a href="https://t.me/+998901029010" target="_blank" class="w-full flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/25 transition-all hover:scale-[1.02]">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        <span>Telegramga yozish</span>
+                    </a>
+                    <a href="tel:+998901029010" class="w-full flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-sm py-3.5 px-6 rounded-2xl transition-colors">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                        <span>Qo'ng'iroq qilish: +998 90 102 90 10</span>
+                    </a>
+                </div>
+
+                <p class="text-center text-xs text-gray-400 mt-4">
+                    Telegram orqali yozsangiz, sizga qulay vaqtni darhol band qilib beramiz
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-100 py-12 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                    <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg text-white block leading-none">SHIFO</span>
+                    <span class="text-xs text-emerald-300">Ayollar salomatligi va davolash klinikasi</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-sm">
+                <a href="tel:+998901029010" class="flex items-center gap-2 hover:text-white transition-colors">
+                    <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
+                    +998 90 102 90 10
+                </a>
+                <span class="text-emerald-700">|</span>
+                <a href="https://t.me/+998901029010" target="_blank" class="flex items-center gap-2 hover:text-white transition-colors">
+                    <i data-lucide="send" class="w-4 h-4 text-emerald-400"></i>
+                    Telegram orqali bog'lanish
+                </a>
+            </div>
+
+            <p class="text-xs text-emerald-400 text-center md:text-right">
+                © 2026 Shifo Klinikasi. Barcha huquqlar himoyalangan.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating Mobile Telegram Button -->
+    <a href="https://t.me/+998901029010" target="_blank" aria-label="Telegramga yozish" class="fixed bottom-5 right-5 z-50 sm:hidden flex items-center gap-2 bg-emerald-600 text-white font-bold px-5 py-3.5 rounded-full shadow-xl shadow-emerald-900/30 border border-emerald-400/30">
+        <i data-lucide="send" class="w-5 h-5"></i>
+        <span>Telegramga yozish</span>
+    </a>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+```
